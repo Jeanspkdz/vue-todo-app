@@ -1,0 +1,44 @@
+<template>
+  <div class="todo-app-add-item">
+    <input type="input" class="todo-app-add-item__input" placeholder="Add a new task" v-model="task">
+    <button type="button" class="todo-app-add-item__btn-action">Create</button>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const task = ref('')
+</script>
+
+<style scoped>
+  .todo-app-add-item {
+    width: 100%;
+    display: flex;
+
+    &:focus-within{
+      border: 1px solid #fff;
+    }
+  }
+  .todo-app-add-item__input{
+    flex: 0 0 70%;
+    padding: 14px 12px;
+    background-color: var(--bg-secondary);
+    color: #fff;
+    outline: none;
+    border: none;
+  }
+
+  .todo-app-add-item__btn-action{
+    flex: 0 0 30%;
+    padding: 14px 12px;
+    color: #fff;
+    background-color: hsl(299, 62%, 29%) ;
+    border: none;
+    outline: none;
+
+    &:hover {
+      cursor: pointer;
+    }
+  }
+</style>
