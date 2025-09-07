@@ -13,6 +13,7 @@ const task = ref('')
 
 <style scoped>
   .todo-app-add-item {
+    border: 1px solid transparent;
     width: 100%;
     display: flex;
 
@@ -30,6 +31,7 @@ const task = ref('')
   }
 
   .todo-app-add-item__btn-action{
+    text-transform: uppercase;
     flex: 0 0 30%;
     padding: 14px 12px;
     color: #fff;

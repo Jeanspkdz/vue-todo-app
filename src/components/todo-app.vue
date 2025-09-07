@@ -2,17 +2,20 @@
   <main>
     <TodoAppHeader />
     <TodoAppAddItem/>
+    <TodoAppItemsList/>
   </main>
 </template>
 
 <script setup lang="ts">
 import TodoAppAddItem from './todo-app-add-item.vue'
 import TodoAppHeader from './todo-app-header.vue'
+import TodoAppItemsList from './todo-app-items-list.vue'
 
 </script>
 
 <style>
 :root {
+  --bg-primary: hsl(231, 26%, 16%);
   --bg-secondary: hsl(236, 26%, 43%)
 }
 
@@ -25,8 +28,14 @@ import TodoAppHeader from './todo-app-header.vue'
   box-sizing: border-box;
 }
 
+button {
+  &:hover {
+    cursor: pointer;
+  }
+}
+
 html {
-  background-color: hsl(231, 26%, 16%);
+  background-color: var(--bg-primary);
   min-height: 100dvh;
   width: 100dvw;
   color: #ffff;
@@ -37,7 +46,6 @@ html {
 main {
   width: 100%;
   min-width: 400px;
-  border: 1px solid var(--bg-secondary);
   padding: 16px;
   display: flex;
   flex-direction: column;
