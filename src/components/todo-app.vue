@@ -28,7 +28,10 @@ import TodoAppItemsList from './todo-app-items-list.vue'
   box-sizing: border-box;
 }
 
-button {
+button, input[type="button"] {
+  border: none;
+  outline: none;
+
   &:hover {
     cursor: pointer;
   }

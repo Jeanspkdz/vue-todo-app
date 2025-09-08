@@ -1,33 +1,42 @@
 <template>
-  <ul class="todo-list todo-list--pending">
-    <li v-for="(item) in itemListPending" :key="item.id">
-      <TodoItem :is-checked="item.isChecked" :label="item.label" />
-    </li>
-  </ul>
+  <div v-auto-animate>
+    <p v-if="isEmptyList" class="todo-list__empty-msg">
+      There are no items yet
+    </p>
+    <template v-else>
+      <ul class="todo-list todo-list--pending" v-if="itemListPending.length > 0" v-auto-animate>
+        <li v-for="(item) in itemListPending" :key="item.id">
+          <TodoItem :is-checked="item.isChecked" :label="item.label" :id="item.id" />
+        </li>
+      </ul>
 
-  <ul class="todo-list todo-list--completed">
-    <li v-for="(item) in itemListCompleted" :key="item.id">
-      <TodoItem :is-checked="item.isChecked" :label="item.label" />
-    </li>
-  </ul>
+      <ul class="todo-list todo-list--completed" v-if="itemListCompleted.length > 0" v-auto-animate>
+        <li v-for="(item) in itemListCompleted" :key="item.id">
+          <TodoItem :is-checked="item.isChecked" :label="item.label" :id="item.id" />
+        </li>
+      </ul>
+    </template>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import TodoItem, { type TodoItem as TodoItemEntity } from './todo-item.vue'
+import { useTodoListStore } from '@/stores/todoListStore'
+import { computed } from 'vue'
+import TodoItem from './todo-item.vue'
+import { storeToRefs } from 'pinia'
 
-const itemsList = ref<TodoItemEntity[]>([
-  { id: 1, isChecked: false, label: 'Test 1' },
-  { id: 2, isChecked: true, label: 'Test 2' }]
-)
+const todoListStore = useTodoListStore()
+const { todoList } = storeToRefs(todoListStore)
+
+const isEmptyList = computed(() => todoList.value.length === 0)
 const itemsListGrouped = computed(() => {
-  return Object.groupBy(itemsList.value, ({ isChecked }) => {
+  return Object.groupBy(todoList.value, ({ isChecked }) => {
     return isChecked ? 'completed' : 'pending'
   })
 })
 
-const itemListCompleted = itemsListGrouped.value['completed'] ?? []
-const itemListPending = itemsListGrouped.value['pending'] ?? []
+const itemListCompleted = computed(() => itemsListGrouped.value['completed'] ?? [])
+const itemListPending = computed(() => itemsListGrouped.value['pending'] ?? [])
 
 </script>
 
@@ -36,8 +45,15 @@ const itemListPending = itemsListGrouped.value['pending'] ?? []
   border: 1px solid var(--bg-secondary);
   padding: 12px;
 }
+
+.todo-list__empty-msg {
+  text-align: center;
+  font-style: italic;
+}
+
 .todo-list--completed {
-   border-color: #28ef67;
+  margin-top: 12px;
+  border-color: #28ef67;
 }
 
 li:not(:last-child) {

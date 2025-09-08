@@ -1,20 +1,23 @@
 <template>
   <article class="todo-item">
-    <input type="checkbox" :checked="isChecked" class="todo-item__check">
-    <p class="todo-item__label">{{ label }}</p>
-    <button type="button" class="todo-item__btn-delete">
-      <Trash2  :size="15" />
+    <input :type="isChecked ? 'checkbox' : 'button'" class="todo-item__check" @click="handleToggleCheckItem"
+      :checked="isChecked">
+    <p class="todo-item__label" :class="{ completed: isChecked }">{{ label }}</p>
+    <button type="button" class="todo-item__btn-delete" @click="handleDeleteItem">
+      <Trash2 :size="15" />
     </button>
 
   </article>
 </template>
 
 <script setup lang="ts">
+import { useTodoListStore } from '@/stores/todoListStore'
 import { Trash2 } from 'lucide-vue-next'
 
 export type TodoItemProps = {
   isChecked: TodoItem['isChecked'],
   label: TodoItem['label']
+  id: TodoItem['id']
 }
 export type TodoItem = {
   id: number,
@@ -23,7 +26,14 @@ export type TodoItem = {
 }
 
 const props = defineProps<TodoItemProps>()
-console.log(props)
+const todoListStore = useTodoListStore()
+
+const handleDeleteItem = () => {
+  todoListStore.deleteTodoItem(props.id)
+}
+const handleToggleCheckItem = () => {
+  todoListStore.updateTodoItem(props.id, { isChecked: !props.isChecked })
+}
 
 </script>
 
@@ -34,14 +44,23 @@ console.log(props)
   border-radius: 8px;
   padding: 8px;
   background-color: var(--bg-secondary);
+
 }
 
 .todo-item__check {
-  accent-color: var(--bg-primary);
+  cursor: pointer;
+  accent-color: hsl(297, 58%, 46%);
+  background-color: var(--bg-primary);
+  aspect-ratio: 1/1;
+  width: 16px;
 }
 
 .todo-item__label {
-  margin-left: 4px;
+  margin-left: 8px;
+
+  &.completed {
+    text-decoration: line-through;
+  }
 }
 
 .todo-item__btn-delete {
